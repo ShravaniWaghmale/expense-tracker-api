@@ -96,3 +96,31 @@ GET /expenses/total?category=Food
 ```
 DELETE /expenses/:id
 ```
+
+## API Documentation
+
+Swagger UI is available after starting the server:
+
+```text
+http://localhost:3000/api-docs
+```
+
+## Response Codes
+
+| Code | Description |
+|------|-------------|
+|200|Success|
+|201|Expense created|
+|400|Invalid input|
+|404|Expense or route not found|
+|500|Internal server error|
+
+## Bonus Feature
+
+- Swagger / OpenAPI Documentation
+
+Access it here:
+
+```
+http://localhost:3000/api-docs
+```

@@ -6,9 +6,18 @@ const addExpense = async (req, res) => {
     try {
         const { title, amount, category, date } = req.body;
 
-        if (!title || !amount || !category || !date) {
+        if (
+            !title ||
+            title.trim() === "" ||
+            !category ||
+            category.trim() === "" ||
+            !date ||
+            amount === undefined ||
+            amount <= 0
+        ) {
             return res.status(400).json({
-                message: "All fields are required."
+                message:
+                    "Title, category and date are required. Amount must be greater than 0."
             });
         }
 
