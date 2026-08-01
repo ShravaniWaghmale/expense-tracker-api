@@ -1,45 +1,73 @@
 # Smart Expense Tracker API
 
-A simple REST API built with Node.js and Express.js to manage personal expenses.
+A RESTful API built with **Node.js** and **Express.js** for managing personal expenses. The API allows users to create, retrieve, filter, summarize, and delete expenses while storing data in a local JSON file.
+
+---
 
 ## Features
 
-- Add an expense
+- Add a new expense
 - View all expenses
 - Filter expenses by category
 - Calculate total expenses
+  - Overall total
+  - Category-wise total
 - Delete an expense
-- Automated tests using Jest and Supertest
+- Input validation and error handling
+- Automated API testing with Jest & Supertest
+- Swagger (OpenAPI) documentation
+
+---
 
 ## Tech Stack
 
 - Node.js
 - Express.js
+- Swagger UI (OpenAPI)
 - Jest
 - Supertest
 
+---
+
 ## Project Structure
 
-```
+```text
 expense-tracker-api/
+│
 ├── README.md
 ├── AI_NOTES.md
+├── .gitignore
 ├── package.json
+├── package-lock.json
+│
 ├── src/
 │   ├── app.js
 │   ├── server.js
+│   ├── swagger.js
 │   ├── controllers/
+│   │   └── expenseController.js
 │   ├── routes/
+│   │   └── expenseRoutes.js
 │   ├── utils/
+│   │   └── fileHelper.js
 │   └── data/
+│       └── expenses.json
+│
 └── tests/
+    └── expense.test.js
 ```
 
+---
+
 ## Installation
+
+Install dependencies:
 
 ```bash
 npm install
 ```
+
+---
 
 ## Run the Server
 
@@ -47,11 +75,13 @@ npm install
 npm start
 ```
 
-The server starts at:
+The server runs at:
 
 ```
 http://localhost:3000
 ```
+
+---
 
 ## Run Tests
 
@@ -59,68 +89,78 @@ http://localhost:3000
 npm test
 ```
 
+All API tests are written using **Jest** and **Supertest**.
+
+---
+
 ## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/expenses` | Add a new expense |
+| GET | `/expenses` | Get all expenses |
+| GET | `/expenses?category=Food` | Filter expenses by category |
+| GET | `/expenses/total` | Calculate overall total |
+| GET | `/expenses/total?category=Food` | Calculate total by category |
+| DELETE | `/expenses/:id` | Delete an expense |
+
+---
+
+## Sample Request
 
 ### Add Expense
 
-```
-POST /expenses
-```
+**POST** `/expenses`
 
-### Get All Expenses
-
-```
-GET /expenses
-```
-
-### Filter by Category
-
-```
-GET /expenses?category=Food
+```json
+{
+  "title": "Lunch",
+  "amount": 250,
+  "category": "Food",
+  "date": "2026-08-01"
+}
 ```
 
-### Get Total Expenses
+### Sample Response
 
-```
-GET /expenses/total
-```
-
-### Get Total by Category
-
-```
-GET /expenses/total?category=Food
-```
-
-### Delete Expense
-
-```
-DELETE /expenses/:id
+```json
+{
+  "id": "generated-uuid",
+  "title": "Lunch",
+  "amount": 250,
+  "category": "Food",
+  "date": "2026-08-01"
+}
 ```
 
-## API Documentation
-
-Swagger UI is available after starting the server:
-
-```text
-http://localhost:3000/api-docs
-```
+---
 
 ## Response Codes
 
-| Code | Description |
-|------|-------------|
-|200|Success|
-|201|Expense created|
-|400|Invalid input|
-|404|Expense or route not found|
-|500|Internal server error|
+| Status Code | Description |
+|-------------|-------------|
+| 200 | Request successful |
+| 201 | Expense created successfully |
+| 400 | Invalid request or validation error |
+| 404 | Expense or route not found |
+| 500 | Internal server error |
 
-## Bonus Feature
+---
 
-- Swagger / OpenAPI Documentation
+## API Documentation (Bonus Feature)
 
-Access it here:
+Interactive Swagger documentation is available at:
 
 ```
 http://localhost:3000/api-docs
 ```
+
+Swagger allows you to explore and test every API endpoint directly from your browser.
+
+---
+
+## Notes
+
+- Expense data is stored in a local JSON file (`src/data/expenses.json`).
+- No external database is required.
+- The project follows a modular architecture with separate routes, controllers, and utility functions.
