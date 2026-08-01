@@ -1,24 +1,58 @@
+# AI_NOTES.md
+
 # AI Usage Notes
 
-## AI-generated Assistance
+## AI Tools Used
 
-I used ChatGPT to assist with:
+- ChatGPT (OpenAI)
 
-- Initial Express project structure
-- REST API endpoint design
-- File-based JSON storage approach
-- Writing Jest and Supertest test cases
-- Documentation (README.md)
-- Code organization into routes, controllers, and utilities
+---
 
-## What I Validated and Changed
+## Where AI Assisted
 
-- Implemented and verified all endpoints manually using Postman.
-- Replaced the `uuid` package with Node.js `crypto.randomUUID()` after encountering compatibility issues with Jest.
-- Tested all API endpoints and ensured correct HTTP status codes.
-- Verified that all automated tests passed successfully.
+AI was used as a development assistant throughout the project, including:
 
-## AI Suggestions Not Used
+- Designing the initial project structure
+- Generating the Express.js server and route scaffolding
+- Suggesting the controller and utility file organization
+- Helping implement the required REST API endpoints
+- Assisting with file-based JSON storage
+- Generating the initial Jest and Supertest test cases
+- Creating the Swagger/OpenAPI documentation
+- Assisting with the README documentation
 
-- AI suggested using MongoDB initially, but I chose local JSON file storage because the assignment explicitly stated that a database was not required.
-- I did not add extra features beyond the assignment requirements, keeping the implementation focused and simple.
+---
+
+## What I Implemented, Validated, or Changed
+
+Although AI provided guidance and initial code suggestions, I reviewed, tested, and modified the implementation before finalizing it.
+
+Changes and validations I performed include:
+
+- Verified every endpoint manually using Postman.
+- Fixed compatibility issues between Jest and the `uuid` package by replacing it with Node.js's built-in `crypto.randomUUID()`.
+- Added input validation for required fields and invalid request data.
+- Verified correct HTTP status codes and API responses.
+- Added Swagger/OpenAPI documentation as the optional bonus feature.
+- Executed the complete automated test suite and confirmed all tests passed successfully.
+- Reviewed the overall project structure and documentation before submission.
+
+---
+
+## AI Suggestions I Chose Not to Use
+
+AI suggested a few approaches that I intentionally did not adopt:
+
+- Using MongoDB for data persistence. I chose a local JSON file because the assignment explicitly stated that a database was not required.
+- Adding additional features beyond the assignment requirements. I kept the implementation focused on the requested functionality, with Swagger/OpenAPI documentation as the only optional bonus feature.
+
+---
+
+## Testing Performed
+
+The application was tested by:
+
+- Manual API testing using Postman.
+- Automated API testing using Jest and Supertest.
+
+All required API endpoints were verified and the automated test suite passed successfully.
